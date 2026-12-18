@@ -19,7 +19,7 @@ class ReadOnePiece(BasePage):
         for container in current_list[:chapters_checked]:
             title = self.get_element(self._title_chapter_class, locator_type="class", parent=container)
             title_text = self.get_text(element=title)
-            if Util.verify_text_contains(actual_text=chapter, expected_text=title_text):
+            if Util.verify_text_contains(actual_text=title_text, expected_text=chapter):
                 return True
 
         return False

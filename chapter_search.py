@@ -1,6 +1,6 @@
 from web_config import WebConfig
 from webs.opscans import OpScans
-from webs.tcb_scans import TcbScans
+from webs.palscans import PalScans
 from webs.tcb_op import TcbOp
 from webs.read_onepiece import ReadOnePiece
 from webs.anime_allstar import AllStar
@@ -26,10 +26,10 @@ init_db()
 web_config = [
     {"url": "https://opchapters.com/op-chapter-{chapter}", "clss": OpScans, "web_name": "OP Scans"},
     {"url": "https://opchapters.com/op-{chapter}", "clss": OpScans, "web_name": "OP Scans"},
-    # {"url": "https://ww1.tcbscansonepiece.com/one-piece-manga", "clss": TcbScans, "web_name": "TCB Scans"},
     {"url": "https://tcbonepiecechapters.com/mangas/5/one-piece", "clss": TcbOp, "web_name": "TCB One Piece"},
     {"url": "https://readonepiece.cc/", "clss": ReadOnePiece, "web_name": "Read One Piece"},
-    {"url": "https://animeallstar30.com/category/one-piece-espanol/", "clss": AllStar, "web_name": "Anime All Star"}
+    {"url": "https://animeallstar30.com/category/one-piece-espanol/", "clss": AllStar, "web_name": "Anime All Star"},
+    {"url": "https://palscans.org/series/one-piece", "clss": PalScans, "web_name": "Palscans"}
 ]
 
 mangaplus_url = "https://mangaplus.shueisha.co.jp/titles/100020"
