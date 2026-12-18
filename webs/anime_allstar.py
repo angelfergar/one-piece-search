@@ -122,7 +122,7 @@ class AllStar(BasePage):
                 continue
 
             title_text = self.get_text(element=container)
-            chapter_listed = Util.verify_text_contains(actual_text=title_text, expected_text=chapter)
+            chapter_listed = Util.verify_text_contains(actual_text=chapter, expected_text=title_text)
             if chapter_listed:
                 self.element_click(element=container)
                 break

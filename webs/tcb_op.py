@@ -18,7 +18,7 @@ class TcbOp(BasePage):
         for container in list_of_chapters[:chapters_checked]:
             title = self.get_element(self._title_list_class, locator_type="class", parent=container)
             title_text = self.get_text(element=title)
-            if Util.verify_text_contains(title_text, chapter):
+            if Util.verify_text_contains(chapter, title_text):
                 return True
 
         return False

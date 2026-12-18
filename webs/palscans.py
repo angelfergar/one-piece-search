@@ -6,17 +6,20 @@ class PalScans(BasePage):
         super().__init__(driver)
 
     # Locators
-    _chapter_list = "//div[@class='mt-3 overflow-hidden rounded-[12px] border border-line bg-surface-1']/a/span"
-    _cover_image = "//img[@src='https://img.palscans.org/covers/']"
+    _chapter_list = "/html/body/main/div/div[2]/div[1]/section/div[5]/div/div[2]/div[2]/a/span"
+    _cover_image = "//img[contains(@src, '/covers/')]"
 
     def get_chapter_images(self, chapter):
         elements_checked = 12
         self.wait_for_element(self._cover_image, condition="visible")
+
         current_list = self.get_elementList(self._chapter_list)
+        print(f"Total chapters found: {len(current_list)}")
+
         for container in current_list[:elements_checked]:
             search_text = self.get_text(element=container)
             print(f"The text found is: {search_text}")
-            if Util.verify_text_contains(actual_text=search_text, expected_text=chapter):
+            if Util.verify_text_contains(actual_text=chapter, expected_text=search_text):
                 print("The text contains the chapter number")
                 return True
         return False
