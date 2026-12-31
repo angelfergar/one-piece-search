@@ -27,7 +27,8 @@ class MangaPlus(BasePage):
         self.wait_for_element(locator=self._chapter,condition="visible")
         chapter_number = self.get_elementList(locator=self._chapter)
 
-        chapter_text = self.get_text(element=chapter_number[-1])
+        chapter_text = self.get_text(element=chapter_number[-2])
+        print(f"Manga plus chapter number: {chapter_text}")
 
         if not chapter_text.startswith("#"):
             raise ValueError(f"Format not supported for chapter number: '{chapter_text}")
